@@ -113,7 +113,7 @@
     }
 }
 /* Pagination */
-.Zaiproty-pagination {
+.Locara-pagination {
     display: flex;
     align-items: center;
     gap: toRem(8);
@@ -1036,13 +1036,13 @@
     }
     &-listPagiWrap {
         padding-top: toRem(100);
-        .zaiProty-pagination {
+        .Locara-pagination {
             justify-content: center;
         }
     }
 }
 /* Pagination */
-.zaiProty-pagination {
+.Locara-pagination {
     display: flex;
     align-items: center;
     gap: toRem(8);

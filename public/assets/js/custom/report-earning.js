@@ -74,12 +74,9 @@ var dt = $('#allReportEarningDataTable').DataTable({
             totalAmount += parseFloat(intVal(data[i]['amount']));
         }
 
-        var allTotalText = $('#allTotal').val();
-        var pageTotalText = $('#pageTotal').val();
-
-        $(api.column(4).footer()).html(allTotalText + ' : ' + currencyPrice(api.ajax.json().total) + ' (Tax : ' + currencyPrice(api.ajax.json().tax_amount) + ')');
-        $(api.column(5).footer()).html(pageTotalText + ' : ' + currencyPrice(totalTaxAmount));
-        $(api.column(6).footer()).html(pageTotalText  + ' : ' + currencyPrice(totalAmount));
+        $(api.column(4).footer()).html('All Total : ' + currencyPrice(api.ajax.json().total) + ' (Tax : ' + currencyPrice(api.ajax.json().tax_amount) + ')');
+        $(api.column(5).footer()).html('Page Total : ' + currencyPrice(totalTaxAmount));
+        $(api.column(6).footer()).html('Page Total : ' + currencyPrice(totalAmount));
     },
     columns: [
         { "data": 'DT_RowIndex', "name": 'DT_RowIndex', orderable: false, searchable: false, },

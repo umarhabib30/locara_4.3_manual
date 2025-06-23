@@ -11,6 +11,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
+
 class LoginController extends Controller
 {
     /*
@@ -45,6 +46,7 @@ class LoginController extends Controller
 
     public function login(LoginRequest $request)
     {
+
         $field = 'email';
         if (filter_var($request->input('email'), FILTER_VALIDATE_EMAIL)) {
             $field = 'email';
@@ -58,7 +60,7 @@ class LoginController extends Controller
 
         $remember = request('remember');
         if (!Auth::attempt($credentials, $remember)) {
-            return redirect("login")->with('error',  __('Email or password is incorrect'));
+            return redirect('login')->with('error',  __('Email or password is incorrect'));
         }
 
         $user = User::where('email', $request->email)->first();

@@ -18,15 +18,15 @@
 <style>
     :root {
         @if (getOption('website_color_mode', 0) == ACTIVE)
-            --primary-color: {{ getOption('website_primary_color', '#3686FC') }};
+            --primary-color: {{ getOption('website_primary_color', '#6a329f') }};
             --secondary-color: {{ getOption('website_secondary_color', '#8253FB') }};
-            --button-primary-color: {{ getOption('button_primary_color', '#3686FC') }};
-            --button-hover-color: {{ getOption('button_hover_color', '#0063E6') }};
+            --button-primary-color: {{ getOption('button_primary_color', '#6a329f') }};
+            --button-hover-color: {{ getOption('button_hover_color', '#8253fb') }};
         @else
-            --primary-color: #3686FC;
+            --primary-color: #6a329f;
             --secondary-color: #8253FB;
-            --button-primary-color: #3686FC;
-            --button-hover-color: #0063E6;
+            --button-primary-color: #6a329f;
+            --button-hover-color: #8253fb;
         @endif
     }
 </style>

@@ -1,6 +1,6 @@
 /*
-Template Name: Zaiproty  Responsive  HTML5 Template
-Description: Zaiproty  Responsive  HTML5 Template
+Template Name: Locara  Responsive  HTML5 Template
+Description: Locara  Responsive  HTML5 Template
 Author: Mahmudul Hasan Sohel
 Author URI: https://zainiklab.com/
 Version: 1.0
@@ -18,7 +18,7 @@ Version: 1.0
   --white-80: rgba(255, 255, 255, 0.8);
   --black: #000000;
   --black-10: rgba(0, 0, 0, 0.1);
-  --primary-color: #3686fc;
+  --primary-color: #6a329f;
   --heading-color: #1f2246;
   --secondary-color: #221960;
   --body-font-color: #4c4e6b;
@@ -1556,7 +1556,7 @@ Version: 1.0
 }
 
 /* Shadow */
-.Zaiproty-shadow-one {
+.Locara-shadow-one {
   box-shadow: 0px 10px 80px 0px rgba(31, 34, 36, 0.031372549);
 }
 
@@ -2733,12 +2733,12 @@ Version: 1.0
 }
 
 /* Pagination */
-.Zaiproty-pagination {
+.Locara-pagination {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.Zaiproty-pagination .item {
+.Locara-pagination .item {
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -2751,25 +2751,25 @@ Version: 1.0
   color: var(--black);
 }
 @media screen and (max-width: 991px) {
-  .Zaiproty-pagination .item {
+  .Locara-pagination .item {
     width: 38px;
     height: 38px;
   }
 }
 @media screen and (max-width: 767px) {
-  .Zaiproty-pagination .item {
+  .Locara-pagination .item {
     width: 30px;
     height: 30px;
   }
 }
-.Zaiproty-pagination .item.active {
+.Locara-pagination .item.active {
   background-color: var(--black);
   color: var(--white);
 }
-.Zaiproty-pagination .item.previous, .Zaiproty-pagination .item.next {
+.Locara-pagination .item.previous, .Locara-pagination .item.next {
   background-color: var(--black);
 }
-.Zaiproty-pagination .item.previous.disabled, .Zaiproty-pagination .item.next.disabled {
+.Locara-pagination .item.previous.disabled, .Locara-pagination .item.next.disabled {
   cursor: not-allowed;
 }
 
@@ -3768,17 +3768,17 @@ Version: 1.0
 .blog-listPagiWrap {
   padding-top: 100px;
 }
-.blog-listPagiWrap .zaiProty-pagination {
+.blog-listPagiWrap .Locara-pagination {
   justify-content: center;
 }
 
 /* Pagination */
-.zaiProty-pagination {
+.Locara-pagination {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.zaiProty-pagination .item {
+.Locara-pagination .item {
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -3791,25 +3791,25 @@ Version: 1.0
   color: var(--heading-color);
 }
 @media screen and (max-width: 991px) {
-  .zaiProty-pagination .item {
+  .Locara-pagination .item {
     width: 38px;
     height: 38px;
   }
 }
 @media screen and (max-width: 767px) {
-  .zaiProty-pagination .item {
+  .Locara-pagination .item {
     width: 30px;
     height: 30px;
   }
 }
-.zaiProty-pagination .item.active {
+.Locara-pagination .item.active {
   background-color: var(--heading-color);
   color: var(--white);
 }
-.zaiProty-pagination .item.previous, .zaiProty-pagination .item.next {
+.Locara-pagination .item.previous, .Locara-pagination .item.next {
   background-color: var(--grey-rectangle);
 }
-.zaiProty-pagination .item.previous.disabled, .zaiProty-pagination .item.next.disabled {
+.Locara-pagination .item.previous.disabled, .Locara-pagination .item.next.disabled {
   cursor: not-allowed;
 }
 

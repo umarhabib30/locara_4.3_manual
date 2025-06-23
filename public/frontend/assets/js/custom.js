@@ -51,25 +51,4 @@
       }
   });
 
-    var swiper = new Swiper(".ldTestiItems", {
-        slidesPerView: 1,
-        spaceBetween: 15,
-        roundLengths: true,
-        loop: false,
-        autoplay: true,
-        initialSlide: 2,
-        pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-        },
-        breakpoints: {
-            992: {
-                slidesPerView: 2,
-                spaceBetween: 24,
-            },
-        },
-    });
-    $("[data-background]").each(function () {
-        $(this).css("background-image", "url(" + $(this).attr("data-background") + ")");
-    });
 })(jQuery); // End of use strict

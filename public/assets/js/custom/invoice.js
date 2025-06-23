@@ -143,30 +143,45 @@
         const selector = $('#invoicePreviewModal');
         selector.modal('show')
         let invoicePrintUrl = $('#invoicePrint').val();
-        let invoicePayUrl = $('#invoicePayUrl').val();
-        $(document).find('#invoicePayModal').find('.invoiceNo').text(response.data.invoice.invoice_no)
-        $(document).find('#invoicePayModal').find('#invoicePayForm').attr('action', invoicePayUrl.replace("@", response.data.invoice.id))
         selector.find('#downloadInvoice').attr('href', invoicePrintUrl.replace("@", response.data.invoice.id))
         selector.find('.invoiceNo').text(response.data.invoice.invoice_no)
-        selector.find('.invoicePayDate').text(dateFormat(response.data.invoice.updated_at, "YY-MM-DD"))
+        selector.find('.invoicePayDate').text(dateFormat(response.data.invoice.updated_at, "DD-MM-YYYY"))
         selector.find('.invoiceMonth').text(response.data.invoice.month)
-
-        if(response.data.invoice.status !== 1){
-            $(document).find('#invoicePay').removeClass('d-none');
-        }else{
-            $(document).find('#invoicePay').addClass('d-none');
-        }
         var status = 'Pending';
+
         if (response.data.invoice.status == '1') {
-            status = "Paid"
+            status = "Paid";
+        } else if (response.data.invoice.status == '0') {
+            var dueDate = new Date(response.data.invoice.due_date); // Parse the due date
+            var currentDate = new Date(); // Get the current date
+
+            if (currentDate > dueDate) {
+                status = "Overdue";
+            } else {
+                status = "Pending";
+            }
         }
-        selector.find('.invoiceStatus').html(status)
+
+
+        let statusClass = "";
+
+        document.getElementById("invoiceStatusPaid").style.display = (status === "Paid") ? "block" : "none";
+        document.getElementById("invoiceStatusPending").style.display = (status === "Pending") ? "block" : "none";
+        document.getElementById("invoiceStatusOverdue").style.display = (status === "Overdue") ? "block" : "none";
+
 
         selector.find('.tenantName').html(response.data.tenant.first_name + ' ' + response.data.tenant.last_name)
         selector.find('.tenantEmail').html(response.data.tenant.email)
         selector.find('.propertyName').html(response.data.tenant.property_name)
-        selector.find('.unitName').html(response.data.tenant.unit_name)
+        selector.find('.unitName').html(' / ' + response.data.tenant.unit_name)
+        selector.find('.propertZipCode').html(response.data.tenant.property_zip_code)
+        selector.find('.propertCityId').html(response.data.tenant.property_city_id)
 
+        selector.find('.OwnerPrintName').html(response.data.owner.print_name)
+        selector.find('.OwnerPrintAddress').html(response.data.owner.print_address)
+        selector.find('.OwnerPrintTaxNumber').html('Tax ID : ' + response.data.owner.print_tax_number)
+
+        let totalInvoiceAmount = 0;
         var html = '';
         Object.entries(response.data.items).forEach((item) => {
             var typeName;
@@ -175,39 +190,40 @@
                     typeName = type[1].name;
                 }
             });
+            let invoiceAmount = parseFloat(response.data.invoice.amount) || 0;
+            let lateFee = parseFloat(response.data.invoice.late_fee) || 0;
+            let tempTotal = (invoiceAmount + lateFee).toFixed(2);
+            totalInvoiceAmount += tempTotal;
             html += `<tr>
                         <td>${typeName}</td>
                         <td>${item[1].description}</td>
-                        <td class="invoice-tbl-last-field">${currencyPrice(item[1].amount)}</td>
-                        <td class="invoice-tbl-last-field">${currencyPrice(item[1].tax_amount)}</td>
+                       <td class="invoice-tbl-last-field">${currencyPrice((item[1].amount - (item[1].amount * (item[1].tax_rate / 100))).toFixed(2))}</td>
+                        <td class="invoice-tbl-last-field">${Number(item[1].tax_rate).toFixed(2)}%</td>
+                        <td class="invoice-tbl-last-field">${currencyPrice((item[1].amount * (item[1].tax_rate / 100)).toFixed(2))}</td>
                         <td class="invoice-tbl-last-field">${currencyPrice(parseFloat(parseFloat(item[1].amount) + parseFloat(item[1].tax_amount)).toFixed(2))}</td>
                     </tr>`;
         });
         selector.find('#invoiceItems').html(html);
-        var owner_html = '<h5>'+response.data.owner.print_name+'</h5>' +
-                         ' <h6>'+response.data.owner.print_address+'</h6>' +
-                         ' <small>'+response.data.owner.print_contact+'</small>';
-        selector.find('.invoice-address').html(owner_html);
-        selector.find('.total').html(currencyPrice(Number(response.data.invoice.amount) + Number(response.data.invoice.late_fee)));
+        selector.find('.total').html(currencyPrice(Number(response.data.invoice.amount)));
         if (response.data.invoice.late_fee > 0) {
             selector.find('.late_fee').html(currencyPrice(Number(response.data.invoice.late_fee)));
         } else {
             selector.find('.late_fee').html(currencyPrice(0.00));
         }
         if (response.data.order != null) {
-            selector.find('.orderDate').html(dateFormat(response.data.order.created_at, 'YYYY-MM-DD'))
+            selector.find('.orderDate').html(dateFormat(response.data.order.created_at, 'DD-MM-YYYY'))
             selector.find('.orderPaymentTitle').html(response.data.order.gatewayTitle ?? 'Cash')
             if (response.data.order.payment_id != null) {
                 selector.find('.orderPaymentId').html(response.data.order.payment_id)
-            }else{
+            } else {
                 selector.find('.orderPaymentId').html(response.data.order.transaction_id)
             }
             selector.find('.orderTotal').html(currencyPrice(response.data.order.total))
         } else {
-            selector.find('.orderDate').html()
-            selector.find('.orderPaymentTitle').html()
-            selector.find('.orderPaymentId').html()
-            selector.find('.orderTotal').html()
+            selector.find('.orderDate').html('')
+            selector.find('.orderPaymentTitle').html('')
+            selector.find('.orderPaymentId').html('')
+            selector.find('.orderTotal').html('')
 
         }
     }
@@ -435,7 +451,7 @@
         ]
     });
 
-    $(document).on('change', '#payment-gateway-id', function () {
+        $(document).on('change', '#payment-gateway-id', function () {
         // Clear the currency dropdown
         $('#payment-gateway-currency').html('');
 
@@ -470,7 +486,5 @@
         $('#payment-gateway-currency').html(html);
     }
 
-    $('#payment-gateway-id').trigger('change');
-
-})(jQuery)
+    $('#payment-gateway-id').trigger('change');})(jQuery)
 

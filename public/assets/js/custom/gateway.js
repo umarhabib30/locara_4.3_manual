@@ -1,6 +1,5 @@
 var getCurrencySymbol = $('#getCurrencySymbol').val()
 var allCurrency = JSON.parse($('#allCurrency').val())
-var supportedCurrency = JSON.parse($('#supportedCurrency').val());
 
 $(document).on('click', '.edit', function (e) {
     commonAjax('GET', $('#getInfoRoute').val(), getDataEditRes, getDataEditRes, { 'id': $(this).data('id') });
@@ -125,7 +124,7 @@ function getDataEditRes(response) {
     var html = '';
     response.data.currencies.map(function (data) {
         html += '<div class="input-group mb-3 currency-conversation-rate">' +
-            '<div class="d-flex"><select name="currency[]" class="form-control currency" required>';
+            '<select name="currency[]" class="form-control currency" required>';
         Object.entries(allCurrency).forEach((currency) => {
             if (currency[0] == data.currency) {
                 html += '<option value="' + currency[0] + '" selected>' + currency[1] + '</option>';
@@ -139,7 +138,7 @@ function getDataEditRes(response) {
             '<input type="hidden" step="any" min="0" name="currency_id[]" value="' + data.id + '" class="form-control" required>' +
             '<span class="input-group-text append_currency">' + data.currency + '</span>' +
             '<button type="button" class="removedItem font-24 ms-3 text-danger mr-5" title="Remove"><i class="ri-delete-bin-6-line"></i></button>' +
-            '</div></div>';
+            '</div>';
     });
     $('#currencyConversionRateSection').html(html);
 }
@@ -147,7 +146,7 @@ function getDataEditRes(response) {
 $('.add-currency').on('click', function (e) {
     var html = '';
     html += '<div class="input-group mb-3 currency-conversation-rate">' +
-        '<div class="d-flex"><select name="currency[]" class="form-control currency" required>';
+        '<select name="currency[]" class="form-control currency" required>';
     Object.entries(allCurrency).forEach((currency) => {
         html += '<option value="' + currency[0] + '">' + currency[1] + '</option>';
     });
@@ -157,7 +156,7 @@ $('.add-currency').on('click', function (e) {
         '<input type="hidden" step="any" min="0" name="currency_id[]" value="" class="form-control" required>' +
         '<span class="input-group-text append_currency"></span>' +
         '<button type="button" class="removedItem font-24 ms-3 text-danger mr-5" title="Remove"><i class="ri-delete-bin-6-line"></i></button>' +
-        '</div></div>';
+        '</div>';
     $('#currencyConversionRateSection').append(html);
     $('.currency').trigger("change");
 })
@@ -167,24 +166,7 @@ $(document).on('click', '.removedItem', function () {
 });
 
 $(document).on('change', '.currency', function () {
-    let selectedCurrency = $(this).val();
-
-    $(this).closest('.currency-conversation-rate').find('.append_currency').text(selectedCurrency);
-
-    let gatewaySlug = $('#editModal').find('.slug').val();
-
-    if (gatewaySlug !== 'bank' && gatewaySlug !== 'cash') {
-        if (supportedCurrency[gatewaySlug] && supportedCurrency[gatewaySlug].includes(selectedCurrency)) {
-            $(this).closest('.currency-conversation-rate').find('.currency-warning').remove();
-        } else {
-            let warningNote = '<div class="fs-14 currency-warning text-danger pt-2">Currency not supported, please check and add carefully.</div>';
-            if ($(this).closest('.currency-conversation-rate').find('.currency-warning').length === 0) {
-                $(this).closest('.currency-conversation-rate').append(warningNote);
-            }
-        }
-    } else {
-        $(this).closest('.currency-conversation-rate').find('.currency-warning').remove();
-    }
+    $(this).closest('.currency-conversation-rate').find('.append_currency').text($(this).val())
 });
 
 // Bank

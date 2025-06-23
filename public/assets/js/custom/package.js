@@ -33,7 +33,6 @@ function getDataEditRes(response) {
     selector.find('.error-message').remove();
     selector.find('input[name=id]').val(response.data.id);
     selector.find('input[name=name]').val(response.data.name);
-    selector.find('input[name=description]').val(response.data.description);
     selector.find('select[name=pricing_type]').val(response.data.type);
     selector.find('input[name=per_monthly_price]').val(response.data.per_monthly_price);
     selector.find('input[name=per_yearly_price]').val(response.data.per_yearly_price);
@@ -94,8 +93,7 @@ function getDataEditRes(response) {
     selector.find('select[name=is_default]').val(response.data.is_default);
     selector.find('input[name=monthly_price]').val(response.data.monthly_price);
     selector.find('input[name=yearly_price]').val(response.data.yearly_price);
-
-    if (response.data.subscription_price.find(item => item.gateway === 'stripe')) {
+if (response.data.subscription_price.find(item => item.gateway === 'stripe')) {
         selector.find('select[name=stripe_subscription]').val(1);
     } else {
         selector.find('select[name=stripe_subscription]').val(0);
@@ -106,7 +104,6 @@ function getDataEditRes(response) {
     } else {
         selector.find('select[name=paypal_subscription]').val(0);
     }
-
     selector.modal('show');
 }
 

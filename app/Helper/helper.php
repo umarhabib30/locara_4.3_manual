@@ -220,10 +220,10 @@ function getSettingImage($option_key)
                 return asset('storage/' . $destinationPath);
             }
         } else {
-            return asset('assets/images/users/empty-user.jpg');
+            return asset('assets/images/users/logo-1719781759.png');
         }
     } catch (\Exception $e) {
-        return asset('assets/images/users/empty-user.jpg');
+        return asset('assets/images/users/logo-1719781759.png');
     }
 }
 

@@ -179,7 +179,7 @@
                                                 <tr>
                                                     <td>
                                                         <div>
-                                                            <a style="background-color:#3686FC;border-radius:4px;color:#fff;display:inline-block;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:normal;line-height:50px;text-align:center;text-decoration:none;width:350px;-webkit-text-size-adjust:none;"
+                                                            <a style="background-color:#6a329f;border-radius:4px;color:#fff;display:inline-block;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:normal;line-height:50px;text-align:center;text-decoration:none;width:350px;-webkit-text-size-adjust:none;"
                                                                 href="{{ route('login') }}">{{ __('Go Account') }}</a>
                                                         </div>
                                                         <br>

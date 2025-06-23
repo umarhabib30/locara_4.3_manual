@@ -83,30 +83,50 @@ function getDataEditRes(response) {
     selector.modal('show')
 }
 
-$('#expensesDatatable').DataTable({
+var expensesTable = $('#expensesDatatable').DataTable({
     processing: true,
     serverSide: true,
     pageLength: 25,
     responsive: true,
-    ajax: $('#expenseIndexRoute').val(),
+    ajax: {
+        url: $('#expenseIndexRoute').val(),
+        data: function(d) {
+            d.property = $('#search_property').val();
+            d.unit = $('#search_unit').val();
+            d.expense_type = $('#search_expense_type').val();
+        }
+    },
     order: [1, 'desc'],
     ordering: false,
     autoWidth: false,
+    dom:
+        '<"d-flex justify-content-between align-items-center flex-wrap mb-2"' +
+            '<"#custom_filters.d-flex.flex-grow-1.align-items-center.gap-2">' +
+            '<"dataTables_length_wrapper flex-shrink-0"l>' +
+        '>rt' +
+        '<"d-flex justify-content-between align-items-center flex-wrap mt-2"' +
+            '<"dataTables_info_wrapper"i>' +
+            '<"dataTables_paginate_wrapper"p>' +
+        '>',
     drawCallback: function () {
         $(".dataTables_length select").addClass("form-select form-select-sm");
     },
     language: {
-        'paginate': {
-            'previous': '<span class="iconify" data-icon="icons8:angle-left"></span>',
-            'next': '<span class="iconify" data-icon="icons8:angle-right"></span>'
+        paginate: {
+            previous: '<span class="iconify" data-icon="icons8:angle-left"></span>',
+            next: '<span class="iconify" data-icon="icons8:angle-right"></span>'
         }
     },
     columns: [
-        { "data": "name" },
-        { "data": "property" },
-        { "data": "expense_type_name" },
-        { "data": "responsibility" },
-        { "data": "total_amount" },
-        { "data": "action" },
+        { data: "name" },
+        { data: "expense_type_name" },
+        { data: "property" },
+        { data: "responsibility" },
+        { data: "total_amount" },
+        { data: "action" }
     ]
 });
+
+
+
+

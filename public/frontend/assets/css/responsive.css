@@ -16,10 +16,12 @@
 /*------Max 1200px Width Screen------*/
 
 @media only screen and (max-width: 1775px) {
+
 }
 
 /*--------Max 1680px Width Screen---------*/
 @media only screen and (max-width: 1600px) {
+
 }
 
 /*--------Max 1580px Width Screen---------*/
@@ -30,15 +32,12 @@
         max-width: 1150px;
     }
     /* About Page */
+
 }
 /*--------Max 1475px Width Screen---------*/
 @media only screen and (max-width: 1480px) {
     /* how it works */
-    .how-it-works-wrap
-        .how-it-works-item:nth-child(even)
-        .row
-        .how-it-works-item-left
-        .how-it-works-strock-bg {
+    .how-it-works-wrap .how-it-works-item:nth-child(even) .row .how-it-works-item-left .how-it-works-strock-bg {
         transform: rotate(0deg);
     }
     /* how it works */
@@ -47,6 +46,7 @@
 /*--------Max 1366px Width Screen---------*/
 
 @media only screen and (max-width: 1399px) {
+
     h1 {
         font-size: 60px;
         line-height: 111%;
@@ -57,20 +57,14 @@
     h2 {
         font-size: 41px;
     }
-    .theme-btn,
-    .theme-btn-outline,
-    .theme-btn-purple,
-    .theme-btn-green,
-    .theme-btn-red,
-    .edit-btn,
-    .theme-btn-back {
-        padding: 20px 30px !important;
+    .theme-btn, .theme-btn-outline, .theme-btn-purple, .theme-btn-green, .theme-btn-red, .edit-btn, .theme-btn-back {
+        padding: 20px 30px!important;
     }
 
-    .generate-content-faq .accordion-button,
-    .accordion-button {
+    .generate-content-faq .accordion-button, .accordion-button {
         font-size: 18px;
     }
+
 
     /* Menu CSS */
     #mainNav .navbar-brand img {
@@ -170,28 +164,33 @@
 }
 
 @media only screen and (min-width: 1200px) and (max-width: 1366px) {
+
     #mainNav {
         padding: 0 40px;
     }
+
 }
 
 /*Default for Max 1366px Width Devices*/
 @media only screen and (max-width: 1366px) {
+
     .theme-button {
         font-size: 16px;
     }
+
 }
 
 /*--------Max 1200px Width Screen---------*/
 
 @media only screen and (max-width: 1200px) {
+
 }
 
 /*=====================================
   For Medium Screen
 ========================================*/
 
-@media only screen and (max-width: 1199.98px) {
+@media only screen and (max-width: 1199.98px){
     h2 {
         font-size: 30px;
         line-height: 38px;
@@ -201,14 +200,8 @@
         line-height: 24px;
     }
 
-    .theme-btn,
-    .theme-btn-outline,
-    .theme-btn-purple,
-    .theme-btn-green,
-    .theme-btn-red,
-    .edit-btn,
-    .theme-btn-back {
-        padding: 15px 25px !important;
+    .theme-btn, .theme-btn-outline, .theme-btn-purple, .theme-btn-green, .theme-btn-red, .edit-btn, .theme-btn-back {
+        padding: 15px 25px!important;
     }
 
     /* Menu Area */
@@ -221,13 +214,12 @@
         margin-right: 20px;
         font-size: 16px;
     }
-    #mainNav .navbar-brand img,
-    .footer-about img {
+    #mainNav .navbar-brand img, .footer-about img {
         /* height: 28px; */
     }
     .navbar-nav-right .theme-btn-outline {
         height: 47px;
-        padding: 15px 25px !important;
+        padding: 15px 25px!important;
         font-size: 15px;
     }
     /* Menu Area */
@@ -238,15 +230,13 @@
         top: 157px;
         max-width: 100%;
     }
-    .feature-main-top-img,
-    .feature-main-bottom-img {
+    .feature-main-top-img, .feature-main-bottom-img {
         display: none;
     }
     .generate-content-row-wrap {
         margin-top: 0;
     }
-    .about-bottom-left h4,
-    .about-top-content h4 {
+    .about-bottom-left h4, .about-top-content h4 {
         padding-inline-end: 0;
         font-size: 17px;
     }
@@ -281,7 +271,7 @@
         font-size: 18px;
     }
     .price-title {
-        margin-bottom: 10px !important;
+        margin-bottom: 10px!important;
     }
     .pricing-features {
         font-size: 15px;
@@ -302,7 +292,7 @@
     /* Testimonial Area */
     .customer-testimonial-img img {
         height: 65px;
-        width: 65px !important;
+        width: 65px!important;
     }
     .customer-testimonial-item {
         padding: 30px;
@@ -335,16 +325,18 @@
     /* Core Pages area */
 
     /* Integrated area */
-    .logo-bg img {
+        .logo-bg img {
         max-height: 40px;
     }
     .integrations-strock-bg {
         width: 90%;
     }
     /* Integrated area */
+
 }
 
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
+@media only screen and (min-width: 992px) and (max-width: 1199px){
+
     #mainNav {
         padding: 21px 16px;
     }
@@ -358,6 +350,7 @@
 =========================================*/
 
 @media only screen and (max-width: 992.98px) {
+
 }
 
 @media only screen and (min-width: 992px) and (max-width: 1199px) {
@@ -366,10 +359,12 @@
 }
 
 @media only screen and (min-width: 768.98px) and (max-width: 991.98px) {
+
     /*Main Menu Bar*/
     p {
         font-size: 16px;
     }
+
 }
 
 @media only screen and (max-width: 991.98px) {
@@ -380,25 +375,13 @@
         font-size: 30px;
     }
 
-    .container,
-    .container-fluid,
-    .container-lg,
-    .container-md,
-    .container-sm,
-    .container-xl,
-    .container-xxl {
-        padding-right: var(--bs-gutter-x, 0.75rem) !important;
-        padding-left: var(--bs-gutter-x, 0.75rem) !important;
+    .container, .container-fluid, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+        padding-right: var(--bs-gutter-x,.75rem)!important;
+        padding-left: var(--bs-gutter-x,.75rem)!important;
     }
 
-    .theme-btn,
-    .theme-btn-outline,
-    .theme-btn-purple,
-    .theme-btn-green,
-    .theme-btn-red,
-    .edit-btn,
-    .theme-btn-back {
-        padding: 18px 38px !important;
+    .theme-btn, .theme-btn-outline, .theme-btn-purple, .theme-btn-green, .theme-btn-red, .edit-btn, .theme-btn-back {
+        padding: 18px 38px!important;
     }
 
     .theme-btn {
@@ -408,7 +391,7 @@
     .section-t-space {
         padding-top: 100px;
     }
-    .section-b-space {
+    .section-b-space{
         padding-bottom: 100px;
     }
     .section-b-small-space {
@@ -417,8 +400,7 @@
     .section-t-small-space {
         padding-top: 75px;
     }
-    h2,
-    h2.section-heading {
+    h2, h2.section-heading {
         font-size: 32px;
         line-height: 39px;
     }
@@ -429,8 +411,7 @@
         margin-bottom: 15px;
     }
 
-    .section-sub-heading,
-    .section-heading {
+    .section-sub-heading, .section-heading {
         width: 100%;
     }
 
@@ -438,13 +419,11 @@
     #mainNav .navbar-nav .dropdown-menu a {
         font-size: 14px;
     }
-    #mainNav,
-    #mainNav.sticky {
-        padding: 15px 0px !important;
+    #mainNav, #mainNav.sticky {
+        padding: 15px 0px!important;
     }
 
-    #mainNav .navbar-nav .nav-item .nav-link,
-    #mainNav.sticky .navbar-nav .nav-item .nav-link {
+    #mainNav .navbar-nav .nav-item .nav-link, #mainNav.sticky .navbar-nav .nav-item .nav-link {
         padding: 0.65em 0;
         margin-right: 0;
         margin-left: 0;
@@ -458,7 +437,7 @@
     }
 
     #mainNav .navbar-toggler {
-        padding: 0.25rem 0;
+        padding: .25rem 0;
         border: none;
         color: var(--primary-color);
     }
@@ -484,7 +463,7 @@
         width: 100%;
     }
     .pageMenu .dropdown-item {
-        padding: 10px 15px !important;
+        padding: 10px 15px!important;
     }
     /*Menu CSS Start*/
 
@@ -508,8 +487,7 @@
     .hero-sub-title {
         width: 100%;
     }
-    .hero-bottom-img-right,
-    .hero-bottom-img-left {
+    .hero-bottom-img-right, .hero-bottom-img-left {
         display: none;
     }
     /* Hero Area */
@@ -519,7 +497,7 @@
         width: auto;
         right: 0;
         bottom: 0;
-        position: relative !important;
+        position: relative!important;
         padding: 30px 0;
     }
     .generate-content-area {
@@ -543,16 +521,10 @@
     .how-it-works-item-left {
         margin-inline-end: 60px;
     }
-    .how-it-works-wrap
-        .how-it-works-item:nth-child(even)
-        .row
-        .how-it-works-item-right {
+    .how-it-works-wrap .how-it-works-item:nth-child(even) .row .how-it-works-item-right {
         padding-inline-end: 60px;
     }
-    .how-it-works-wrap
-        .how-it-works-item:nth-child(even)
-        .row
-        .how-it-works-item-left {
+    .how-it-works-wrap .how-it-works-item:nth-child(even) .row .how-it-works-item-left {
         margin-inline-start: 60px;
     }
     .how-it-works-item-title {
@@ -564,7 +536,7 @@
     }
     .how-it-works-features li {
         font-size: 16px;
-        margin-bottom: 10px !important;
+        margin-bottom: 10px!important;
     }
     .how-it-works-item-right {
         padding-top: 40px;
@@ -599,8 +571,7 @@
     .footer-subscribe-content p {
         width: 100%;
     }
-    .footer-about img,
-    .footer-widget > h5 {
+    .footer-about img, .footer-widget > h5 {
         margin-bottom: 22px;
     }
     .footer-widget {
@@ -613,7 +584,7 @@
         text-align: center;
     }
     .footer-bottom-nav ul {
-        justify-content: center !important;
+        justify-content: center!important;
     }
 
     .footer-widget.footer-about {
@@ -669,6 +640,7 @@
         margin-top: 0;
     }
     /* Integrated area */
+
 }
 
 @media only screen and (min-width: 576) and (max-width: 991) {
@@ -683,6 +655,7 @@
 }
 
 @media only screen and (max-width: 768.98px) {
+
 }
 
 /*=======================================
@@ -716,9 +689,7 @@
     /* Hero area */
 
     /* How It Works */
-    .timeline-number,
-    .how-it-works-wrap::before,
-    .how-it-works-wrap::after {
+    .timeline-number, .how-it-works-wrap::before, .how-it-works-wrap::after {
         display: none;
     }
     .how-it-works-item-right {
@@ -727,16 +698,10 @@
     .how-it-works-item-left {
         margin-inline-end: 0;
     }
-    .how-it-works-wrap
-        .how-it-works-item:nth-child(even)
-        .row
-        .how-it-works-item-left {
+    .how-it-works-wrap .how-it-works-item:nth-child(even) .row .how-it-works-item-left {
         margin-inline-start: 0;
     }
-    .how-it-works-wrap
-        .how-it-works-item:nth-child(even)
-        .row
-        .how-it-works-item-right {
+    .how-it-works-wrap .how-it-works-item:nth-child(even) .row .how-it-works-item-right {
         padding-inline-end: 0;
     }
     /* How It Works */
@@ -762,7 +727,7 @@
 
     /* Payment Page */
     .payment-method-item .theme-btn-outline {
-        padding: 13px 19px !important;
+        padding: 13px 19px!important;
         font-size: 16px;
     }
     .payment-method-item-title h6 {
@@ -771,8 +736,7 @@
     /* Payment Page */
 
     /* Footer */
-    .footer-links li a,
-    .footer-links ul li {
+    .footer-links li a, .footer-links ul li {
         display: flex;
     }
     /* Footer */
@@ -810,13 +774,14 @@
         background: no-repeat;
     }
     /* Integrated area */
+
 }
 
 /*========================================
     For large mobile
 =========================================*/
 
-@media only screen and (max-width: 575.98px) {
+@media only screen and (max-width:575.98px) {
     h1 {
         font-size: 33px;
     }
@@ -824,8 +789,7 @@
         font-size: 28px;
     }
 
-    .section-title,
-    .section-sub-heading {
+    .section-title, .section-sub-heading {
         width: 100%;
     }
     .section-sub-heading {
@@ -833,8 +797,7 @@
     }
 
     /* Menu Area */
-    #mainNav,
-    #mainNav.sticky {
+    #mainNav, #mainNav.sticky {
         padding: 15px 15px;
     }
     /* Menu Area */
@@ -844,8 +807,7 @@
         font-size: 38px;
         line-height: 50px;
     }
-    .hero-bottom-img-right,
-    .hero-bottom-img-left {
+    .hero-bottom-img-right, .hero-bottom-img-left {
         display: none;
     }
     .hero-backdrop-strock-wrap::after {
@@ -874,8 +836,7 @@
     .footer-links {
         justify-content: center;
     }
-    .footer-links li a,
-    .footer-links ul li {
+    .footer-links li a, .footer-links ul li {
         justify-content: center;
     }
     /* Footer */
@@ -927,12 +888,14 @@
         min-width: 600px;
         width: auto;
         margin-bottom: 0;
-        justify-content: flex-start !important;
+        justify-content: flex-start!important;
     }
     /* Core Pages */
-}
 
-@media only screen and (max-width: 480px) {
+ }
+
+
+@media only screen and (max-width:480px) {
     h1 {
         font-size: 30px;
     }
@@ -976,21 +939,21 @@
         min-width: 600px;
         width: auto;
         margin-bottom: 0;
-        justify-content: flex-start !important;
+        justify-content: flex-start!important;
     }
     /* Core Pages */
+
 }
 
 /*=========================================
       For very little mobile
 =========================================*/
-@media only screen and (max-width: 450px) {
+@media only screen and (max-width:450px) {
     h1 {
         font-size: 23px;
     }
 
-    h2,
-    h2.section-heading {
+    h2, h2.section-heading {
         font-size: 24px;
         line-height: 30px;
     }
@@ -1034,10 +997,9 @@
         right: 14px;
     }
     .generate-content-faq .accordion-body {
-        padding: 0 1.5rem 9px 3rem;
+        padding: 0 1.50rem 9px 3rem;
     }
-    .generate-content-faq .accordion-button,
-    .accordion-button {
+    .generate-content-faq .accordion-button, .accordion-button {
         font-size: 16px;
         line-height: 20px;
     }
@@ -1050,12 +1012,13 @@
     /* Contact page */
 }
 
-@media only screen and (min-width: 300px) and (max-width: 410px) {
+@media only screen and (min-width:300px) and (max-width:410px) {
     .form-control {
         font-size: 14px;
     }
 }
-@media only screen and (min-width: 300px) and (max-width: 479px) {
+@media only screen and (min-width:300px) and (max-width:479px) {
+
     p {
         font-size: 16px;
     }
@@ -1066,7 +1029,7 @@
     }
 }
 
-@media only screen and (max-width: 360px) {
+@media only screen and (max-width:360px) {
     /* Testimonial Area */
     .customer-testimonial-text {
         font-size: 18px;

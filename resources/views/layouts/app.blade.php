@@ -25,7 +25,7 @@
     <meta name="msapplication-TileImage" content="assets/img/logo.png">
 
     <meta name="msapplication-TileColor" content="#F8F8F8">
-    <meta name="theme-color" content="#3686FC">
+    <meta name="theme-color" content="#6a329f">
 
     <title>@stack('title' ?? '') {{ getOption('app_name') }}</title>
 
@@ -42,7 +42,6 @@
     <link rel="stylesheet" href="{{ asset('/') }}assets/libs/owl-carousel/owl.theme.default.min.css">
 
     <link rel="stylesheet" href="{{ asset('/') }}assets/libs/venobox/venobox.min.css">
-
     <link href="{{ asset('/') }}assets/css/icons.min.css" rel="stylesheet">
     <link href="{{ asset('/') }}assets/css/style.css" rel="stylesheet">
 
@@ -65,15 +64,15 @@
     <style>
         :root {
             @if (getOption('website_color_mode', 0) == ACTIVE)
-                --primary-color: {{ getOption('website_primary_color', '#3686FC') }};
+                --primary-color: {{ getOption('website_primary_color', '#6a329f') }};
                 --secondary-color: {{ getOption('website_secondary_color', '#8253FB') }};
-                --button-primary-color: {{ getOption('button_primary_color', '#3686FC') }};
-                --button-hover-color: {{ getOption('button_hover_color', '#0063E6') }};
+                --button-primary-color: {{ getOption('button_primary_color', '#6a329f') }};
+                --button-hover-color: {{ getOption('button_hover_color', '#8253fb') }};
             @else
-                --primary-color: #3686FC;
+                --primary-color: #6a329f;
                 --secondary-color: #8253FB;
-                --button-primary-color: #3686FC;
-                --button-hover-color: #0063E6;
+                --button-primary-color: #6a329f;
+                --button-hover-color: #8253fb;
             @endif
         }
     </style>
@@ -88,20 +87,6 @@
 
     @yield('content')
 
-    @if(session('payment_form_html'))
-        <div id="virtualPaymentForm" style="display: none;">
-            {!! session('payment_form_html') !!}
-        </div>
-        <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                // Find the form inside the hidden div and submit it automatically
-                var virtualForm = document.getElementById('virtualPaymentForm').querySelector('form');
-                if (virtualForm) {
-                    virtualForm.submit();
-                }
-            });
-        </script>
-    @endif
     <script src="{{ asset('/') }}assets/libs/jquery/jquery-3.6.0.min.js"></script>
     <script src="{{ asset('/') }}assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('/') }}assets/libs/jquery-easing/jquery.easing.min.js"></script>

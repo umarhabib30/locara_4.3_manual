@@ -126,12 +126,9 @@ function dateFormat(date, format = 'MM-DD-YYYY') {
 }
 
 function deleteItem(url, id) {
-    let deleteTitle = $('#deleteTitle').val();
-    let deleteText = $('#deleteText').val();
-
     Swal.fire({
-        title: deleteTitle,
-        text: deleteText,
+        title: 'Sure! You want to delete?',
+        text: "You won't be able to revert this!",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
@@ -166,13 +163,9 @@ function deleteItem(url, id) {
 
 $(document).on("click", ".deleteItem", function () {
     let form_id = this.dataset.formid;
-
-    let deleteTitle = $('#deleteTitle').val();
-    var deleteText = $('#deleteText').val();
-
     Swal.fire({
-        title: deleteTitle,
-        text: deleteText,
+        title: 'Sure! You want to delete?',
+        text: "You won't be able to revert this!",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
@@ -181,18 +174,21 @@ $(document).on("click", ".deleteItem", function () {
     }).then((result) => {
         if (result.value) {
             $("#" + form_id).submit();
+        } else if (result.dismiss === "cancel") {
+            Swal.fire(
+                "Cancelled",
+                "Your imaginary file is safe :)",
+                "error"
+            )
         }
     })
 });
 
 $(document).on("click", ".subscriptionCancel", function () {
-
-    let subscriptionCancelTitle =("subscriptionCancelTitle").val();
-    let subscriptionCancelText = ("subscriptionCancelText").val();
     let stateSelect = $(this);
     Swal.fire({
-        title: subscriptionCancelTitle,
-        text: subscriptionCancelText,
+        title: 'Sure! You want to cancel?',
+        text: "You won't be able to revert this!",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
@@ -201,6 +197,12 @@ $(document).on("click", ".subscriptionCancel", function () {
     }).then((result) => {
         if (result.value) {
             stateSelect.closest('form').submit();
+        } else if (result.dismiss === "cancel") {
+            Swal.fire(
+                "Cancelled",
+                "Your imaginary file is safe :)",
+                "error"
+            )
         }
     })
 });
@@ -291,7 +293,6 @@ $(document).on("input", "#topSearch", function (e) {
         }
     }
 })
-
 window.getEditModal = function (url, modalId, callbackFunc) {
     $.ajax({
         type: 'GET',

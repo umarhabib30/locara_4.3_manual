@@ -7,7 +7,7 @@ $(function () {
         modal.find('input[name=symbol]').val($(this).data('item').symbol)
         modal.find('select[name=currency_placement]').val($(this).data('item').currency_placement)
         var current_currency = $(this).data('item').current_currency
-        if (current_currency == 1) {
+        if (current_currency == 'on') {
             modal.find('input[name=current_currency]').attr('checked', true)
         } else {
             modal.find('input[name=current_currency]').attr('checked', false)

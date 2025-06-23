@@ -61,7 +61,7 @@ $(function () {
             show: !0,
             curve: "smooth"
         },
-        colors: ["#3686FC"],
+        colors: ["#6a329f"],
         xaxis: {
             categories: MONTHS
         },

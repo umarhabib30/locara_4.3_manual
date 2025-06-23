@@ -47,7 +47,7 @@ allOwnerDataTable = $('#allOwnerDataTable').DataTable({
         { "data": "name", "name": "users.first_name" },
         { "data": "email", "name": "users.email" },
         { "data": "contact_number", "name": "users.contact_number" },
-        { "data": "status", "name": "status" },
+        { "data": "status", "name": "users.last_name" },
         { "data": "action", "name": "action" }
     ]
 });
